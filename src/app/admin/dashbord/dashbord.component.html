@@ -1,0 +1,52 @@
+<div class="p-3">
+  <h2>Admin Dashboard</h2>
+
+  <div *ngIf="loading">Chargement...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div *ngIf="data">
+    <!-- cards stats -->
+    <div class="row g-3 mb-3">
+      <div class="col-md-3">
+        <div class="card p-3">
+          <div class="fw-bold">Users</div>
+          <div class="fs-3">{{ stat('users') }}</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3">
+          <div class="fw-bold">Etudiants</div>
+          <div class="fs-3">{{ stat('etudiants') }}</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3">
+          <div class="fw-bold">Formateurs</div>
+          <div class="fs-3">{{ stat('formateurs') }}</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card p-3">
+          <div class="fw-bold">Cours</div>
+          <div class="fs-3">{{ stat('cours') }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- tables (simple) -->
+    <div class="card p-3 mb-3">
+      <h5>Cours par formateur</h5>
+      <pre class="m-0">{{ data.coursParFormateur | json }}</pre>
+    </div>
+
+    <div class="card p-3 mb-3">
+      <h5>Etudiants par groupe</h5>
+      <pre class="m-0">{{ data.etudiantsParGroupe | json }}</pre>
+    </div>
+
+    <div class="card p-3">
+      <h5>Cours par spécialité</h5>
+      <pre class="m-0">{{ data.coursParSpecialite | json }}</pre>
+    </div>
+  </div>
+</div>

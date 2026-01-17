@@ -1,0 +1,44 @@
+<div class="container mt-3">
+  <h3>Mon planning</h3>
+
+  <div class="row g-2 align-items-end mb-3">
+    <div class="col-md-2">
+      <label class="form-label">Du</label>
+      <input type="date" class="form-control" [(ngModel)]="from">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Au</label>
+      <input type="date" class="form-control" [(ngModel)]="to">
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Cours</label>
+      <select class="form-select" [(ngModel)]="coursCode" (change)="onCoursChange()">
+        <option [ngValue]="undefined">-- Tous --</option>
+        <option *ngFor="let c of cours" [value]="c.code">{{ c.titre }} ({{ c.code }})</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Groupe</label>
+      <select class="form-select" [(ngModel)]="groupeId">
+        <option [ngValue]="undefined">-- Tous --</option>
+        <option *ngFor="let g of groupes" [ngValue]="g.id">{{ g.nom }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label">Salle (id)</label>
+      <input type="number" class="form-control" [(ngModel)]="salleId" placeholder="ex: 1">
+    </div>
+
+    <div class="col-md-12 d-flex gap-2 mt-2">
+      <button class="btn btn-primary" (click)="load()">Appliquer</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading">Chargement...</div>
+  <app-planning-calendar *ngIf="!loading" [seances]="seances" [gotoDate]="from">
+  </app-planning-calendar>
+  <app-planning-table *ngIf="!loading" [seances]="seances"></app-planning-table>
+</div>

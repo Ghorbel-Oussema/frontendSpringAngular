@@ -1,0 +1,55 @@
+<div class="container mt-3">
+  <a class="btn btn-link p-0" routerLink="/formateur/cours">← Retour</a>
+
+  <h3>Détails du cours</h3>
+
+  <div class="card p-3 mb-3" *ngIf="details">
+    <div><b>{{ details.titre }}</b> ({{ details.code }})</div>
+    <div class="mt-2">{{ details.description }}</div>
+    <div class="mt-2">
+      <b>Spécialité :</b> {{ details.specialiteNom || '-' }}
+    </div>
+  </div>
+
+  <h5>Groupes concernés</h5>
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <span class="badge bg-secondary" *ngFor="let g of groupes">{{ g.nom }}</span>
+    <span *ngIf="groupes.length === 0" class="text-muted">Aucun groupe (pas de séances)</span>
+  </div>
+
+  <h5>Séances du cours</h5>
+
+  <div class="row g-2 align-items-end mb-2">
+    <div class="col-md-3">
+      <label class="form-label">Du</label>
+      <input type="date" class="form-control" [(ngModel)]="from">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Au</label>
+      <input type="date" class="form-control" [(ngModel)]="to">
+    </div>
+    <div class="col-md-3">
+      <button class="btn btn-primary" (click)="loadSeances()">Filtrer</button>
+      <a class="btn btn-outline-dark ms-2" [routerLink]="['/formateur/notes']" [queryParams]="{ coursCode: code }">Notes</a>
+    </div>
+  </div>
+
+  <div *ngIf="loading">Chargement...</div>
+
+  <table class="table table-striped" *ngIf="!loading">
+    <thead>
+      <tr>
+        <th>Date</th><th>Début</th><th>Fin</th><th>Groupe</th><th>Salle</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of seances">
+        <td>{{ s.date }}</td>
+        <td>{{ s.heureDebut }}</td>
+        <td>{{ s.heureFin }}</td>
+        <td>{{ s.groupeNom }}</td>
+        <td>{{ s.salleNom }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

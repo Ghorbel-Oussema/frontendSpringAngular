@@ -1,1 +1,38 @@
-/* You can add global styles to this file, and also import other style files */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+body {
+  margin: 0;
+  background-color: #f1f5f9;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* layout */
+.app-layout {
+  display: flex;
+}
+
+.app-content {
+  margin-left: 220px;
+  padding: 30px;
+  width: calc(100% - 220px);
+  min-height: 100vh;
+  background-color: #f1f5f9;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+
+  .sidebar.collapsed {
+    transform: translateX(0);
+  }
+
+  .app-content {
+    margin-left: 0;
+    padding: 25px;
+
+    width: 100%;
+  }
+}

@@ -1,0 +1,17 @@
+<div class="container mt-3">
+  <h3>Dashboard Formateur</h3>
+
+  <div *ngIf="loading">Chargement...</div>
+
+  <div class="card p-3" *ngIf="!loading && me">
+    <div><b>Nom :</b> {{ me.nom }}</div>
+    <div><b>Email :</b> {{ me.email }}</div>
+    <div><b>Spécialité :</b> {{ me.specialiteNom || '-' }}</div>
+
+    <div class="mt-3 d-flex gap-2">
+      <a class="btn btn-primary" routerLink="/formateur/cours">Mes cours</a>
+      <a class="btn btn-outline-primary" routerLink="/formateur/planning">Mon planning</a>
+      <a class="btn btn-outline-dark" routerLink="/formateur/notes">Gestion des notes</a>
+    </div>
+  </div>
+</div>

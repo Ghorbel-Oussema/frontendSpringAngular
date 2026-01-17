@@ -1,0 +1,46 @@
+<div class="container mt-5" style="max-width: 400px;">
+  <h3 class="text-center mb-4">Créer un compte</h3>
+
+  <form (ngSubmit)="register()">
+    <div class="mb-3">
+      <input type="email"
+             class="form-control"
+             placeholder="Email"
+             [(ngModel)]="email"
+             name="email"
+             required>
+    </div>
+
+    <div class="mb-3">
+      <input type="password"
+             class="form-control"
+             placeholder="Mot de passe"
+             [(ngModel)]="password"
+             name="password"
+             required>
+    </div>
+
+    <div class="mb-3">
+      <select class="form-select"
+              [(ngModel)]="role"
+              name="role"
+              required>
+        <option value="">-- Rôle --</option>
+        <option value="ROLE_ETUDIANT">Étudiant</option>
+        <option value="ROLE_FORMATEUR">Formateur</option>
+      </select>
+    </div>
+
+    <button class="btn btn-success w-100">
+      S'inscrire
+    </button>
+  </form>
+
+  <div class="text-center mt-3">
+    <a routerLink="/../login">Déjà un compte ?</a>
+  </div>
+
+  <div *ngIf="message" class="alert alert-info mt-3">
+    {{ message }}
+  </div>
+</div>

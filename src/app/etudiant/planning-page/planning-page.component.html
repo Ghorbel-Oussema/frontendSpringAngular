@@ -1,0 +1,59 @@
+<div class="container mt-3">
+  <h3>Mon planning</h3>
+
+  <!-- Filtres -->
+  <div class="row g-2 align-items-end mb-3">
+    <div class="col-md-2">
+      <label class="form-label">Du</label>
+      <input type="date" class="form-control" [(ngModel)]="from">
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label">Au</label>
+      <input type="date" class="form-control" [(ngModel)]="to">
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Cours</label>
+      <select class="form-select" [(ngModel)]="selectedCoursCode">
+        <option value="">Tous</option>
+        <option *ngFor="let c of coursOptions" [value]="c.code">
+          {{ c.titre }} ({{ c.code }})
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Salle</label>
+      <select class="form-select" [(ngModel)]="selectedSalleId">
+        <option value="">Toutes</option>
+        <option *ngFor="let s of salleOptions" [value]="s.id">
+          {{ s.nom }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-2 d-flex gap-2">
+      <button class="btn btn-primary w-100" (click)="load()">Charger</button>
+      <button class="btn btn-outline-secondary w-100" (click)="resetFilters()">Reset</button>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2 mb-3">
+    <button class="btn btn-outline-danger" (click)="downloadPdf()">Télécharger PDF</button>
+  </div>
+
+  <div *ngIf="loading">Chargement...</div>
+
+  <!-- ✅ Calendar component -->
+  <app-planning-calendar
+    *ngIf="!loading"
+    [seances]="filteredSeances">
+  </app-planning-calendar>
+
+  <!-- ✅ Table component -->
+  <app-planning-table
+    *ngIf="!loading"
+    [seances]="filteredSeances">
+  </app-planning-table>
+</div>

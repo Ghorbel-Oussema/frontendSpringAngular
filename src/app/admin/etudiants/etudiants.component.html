@@ -1,0 +1,39 @@
+<div class="p-3">
+  <h2>Etudiants</h2>
+
+  <div class="d-flex gap-2 mb-3">
+    <input class="form-control" [(ngModel)]="keyword" placeholder="Recherche..." />
+    <button class="btn btn-primary" (click)="search()">Search</button>
+  </div>
+
+  <div *ngIf="loading">Chargement...</div>
+
+  <table *ngIf="etudiants" class="table table-striped">
+    <thead>
+      <tr>
+        <th>Matricule</th>
+        <th>Nom</th>
+        <th>Prenom</th>
+        <th>Groupe</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let e of etudiants.content">
+        <td>{{ e.matricule }}</td>
+        <td>{{ e.nom }}</td>
+        <td>{{ e.prenom }}</td>
+        <td>{{ e.groupe?.nom || e.groupe?.libelle || '-' }}</td>
+        <td>
+          <button class="btn btn-sm btn-danger" (click)="delete(e.matricule)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="etudiants" class="d-flex gap-2 align-items-center">
+    <button class="btn btn-outline-primary" (click)="prev()" [disabled]="etudiants.first">Prev</button>
+    <div>Page {{ etudiants.number + 1 }} / {{ etudiants.totalPages }}</div>
+    <button class="btn btn-outline-primary" (click)="next()" [disabled]="etudiants.last">Next</button>
+  </div>
+</div>

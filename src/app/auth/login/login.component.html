@@ -1,0 +1,35 @@
+<div class="container mt-5" style="max-width: 400px;">
+  <h3 class="text-center mb-4">Connexion</h3>
+
+  <form (ngSubmit)="login()">
+    <div class="mb-3">
+      <input type="email"
+             class="form-control"
+             placeholder="Email"
+             [(ngModel)]="email"
+             name="email"
+             required>
+    </div>
+
+    <div class="mb-3">
+      <input type="password"
+             class="form-control"
+             placeholder="Mot de passe"
+             [(ngModel)]="password"
+             name="password"
+             required>
+    </div>
+
+    <button class="btn btn-primary w-100">
+      Se connecter
+    </button>
+  </form>
+
+  <div class="text-center mt-3">
+    <a routerLink="/login/register">Créer un compte</a>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger mt-3">
+    {{ error }}
+  </div>
+</div>

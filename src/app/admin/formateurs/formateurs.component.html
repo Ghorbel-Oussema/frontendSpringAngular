@@ -1,0 +1,37 @@
+<div class="p-3">
+  <h2>Formateurs</h2>
+
+  <div class="d-flex gap-2 mb-3">
+    <input class="form-control" [(ngModel)]="keyword" placeholder="Recherche..." />
+    <button class="btn btn-primary" (click)="search()">Search</button>
+  </div>
+
+  <div *ngIf="loading">Chargement...</div>
+
+  <table *ngIf="formateurs" class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Spécialité</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let f of formateurs.content">
+        <td>{{ f.id }}</td>
+        <td>{{ f.nom }}</td>
+        <td>{{ f.specialite?.nom || '-' }}</td>
+        <td>
+          <button class="btn btn-sm btn-danger" (click)="delete(f.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="formateurs" class="d-flex gap-2 align-items-center">
+    <button class="btn btn-outline-primary" (click)="prev()" [disabled]="formateurs.first">Prev</button>
+    <div>Page {{ formateurs.number + 1 }} / {{ formateurs.totalPages }}</div>
+    <button class="btn btn-outline-primary" (click)="next()" [disabled]="formateurs.last">Next</button>
+  </div>
+</div>

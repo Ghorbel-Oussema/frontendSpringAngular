@@ -1,0 +1,71 @@
+<nav class="navbar navbar-dark bg-sidebar d-md-none">
+  <button class="btn btn-outline-dark" (click)="toggle()">☰</button>
+</nav>
+
+<aside class="sidebar" [class.collapsed]="collapsed">
+  <h5 class="logo">Mini Projet</h5>
+
+  <ul class="menu">
+
+    <!-- ✅ DASHBOARD -->
+    <li *ngIf="role === 'ROLE_ADMIN'">
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Dashboard
+      </a>
+    </li>
+
+    <li *ngIf="role === 'ROLE_ETUDIANT'">
+      <a routerLink="/etudiant" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Dashboard
+      </a>
+    </li>
+
+    <li *ngIf="role === 'ROLE_FORMATEUR'">
+      <a routerLink="/formateur" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        Dashboard
+      </a>
+    </li>
+
+    <!-- ✅ ADMIN MENU -->
+    <ng-container *ngIf="role === 'ROLE_ADMIN'">
+      <li><a routerLink="/admin/users" routerLinkActive="active">Utilisateurs</a></li>
+      <li><a routerLink="/admin/cours" routerLinkActive="active">Cours</a></li>
+      <li><a routerLink="/admin/etudiants" routerLinkActive="active">Etudiants</a></li>
+      <li><a routerLink="/admin/formateurs" routerLinkActive="active">Formateurs</a></li>
+      <li><a routerLink="/admin/groupes" routerLinkActive="active">Groupes</a></li>
+      <li><a routerLink="/admin/notes" routerLinkActive="active">Notes</a></li>
+      <li><a routerLink="/admin/salles" routerLinkActive="active">Salles</a></li>
+      <li><a routerLink="/admin/seances" routerLinkActive="active">Séances</a></li>
+      <li><a routerLink="/admin/specialites" routerLinkActive="active">Spécialités</a></li>
+      <li>
+        <a routerLink="/admin/calendar" routerLinkActive="active">Planning</a>
+      </li>
+
+    </ng-container>
+
+    <!-- ✅ COMMUN -->
+    <li>
+      <a routerLink="/profile" routerLinkActive="active">
+        Mon profil
+      </a>
+    </li>
+
+    <!-- ✅ ETUDIANT -->
+    <ng-container *ngIf="role === 'ROLE_ETUDIANT'">
+      <li><a routerLink="/etudiant/notes" routerLinkActive="active">Mes notes</a></li>
+      <li><a routerLink="/etudiant/planning" routerLinkActive="active">Mon planning</a></li>
+    </ng-container>
+
+    <!-- ✅ FORMATEUR -->
+    <ng-container *ngIf="role === 'ROLE_FORMATEUR'">
+      <li><a routerLink="/formateur/cours" routerLinkActive="active">Mes cours</a></li>
+      <li><a routerLink="/formateur/planning" routerLinkActive="active">Mon planning</a></li>
+      <li><a routerLink="/formateur/notes" routerLinkActive="active">Gestion des notes</a></li>
+    </ng-container>
+
+  </ul>
+
+  <button class="btn btn-danger logout-btn" (click)="logout()">
+    Déconnexion
+  </button>
+</aside>

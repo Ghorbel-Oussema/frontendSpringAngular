@@ -1,0 +1,32 @@
+<div class="container mt-4" *ngIf="!loading">
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5>Mon profil</h5>
+    </div>
+
+    <div class="card-body">
+      <p><strong>Email :</strong> {{ profile.email }}</p>
+      <p><strong>Rôle :</strong> {{ profile.role }}</p>
+
+      <p><strong>Nom :</strong> {{ profile.nom }}</p>
+
+      <p *ngIf="profile.prenom">
+        <strong>Prénom :</strong> {{ profile.prenom }}
+      </p>
+
+      <p *ngIf="profile.matricule">
+        <strong>Matricule :</strong> {{ profile.matricule }}
+      </p>
+
+      <p *ngIf="profile.specialiteNom">
+        <strong>Spécialité :</strong> {{ profile.specialiteNom }}
+      </p>
+
+      <button class="btn btn-outline-primary mt-3" (click)="edit()">
+        Modifier mon profil
+      </button>
+    </div>
+  </div>
+
+</div>

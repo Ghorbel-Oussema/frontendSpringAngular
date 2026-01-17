@@ -1,0 +1,31 @@
+<div class="container mt-3">
+  <h3>Mes cours</h3>
+
+  <div *ngIf="loading">Chargement...</div>
+
+  <table class="table table-striped" *ngIf="!loading">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Titre</th>
+        <th>Description</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of cours">
+        <td>{{ c.code }}</td>
+        <td>{{ c.titre }}</td>
+        <td>{{ c.description }}</td>
+        <td>
+          <a class="btn btn-sm btn-outline-secondary" [routerLink]="['/formateur/cours', c.code]">
+            Détails
+          </a>
+          <a class="btn btn-sm btn-outline-dark ms-2" [routerLink]="['/formateur/notes']" [queryParams]="{ coursCode: c.code }">
+            Notes
+          </a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,45 @@
+<p>users works!</p>
+<div class="p-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Users</h2>
+    <a routerLink="/admin/dashboard" class="btn btn-outline-secondary">Dashboard</a>
+  </div>
+
+  <div *ngIf="loading">Chargement...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <table *ngIf="data" class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Enabled</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of data.content">
+        <td>{{ u.id }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ roleName(u) }}</td>
+        <td>
+          <span class="badge" [class.bg-success]="u.enabled" [class.bg-danger]="!u.enabled">
+            {{ u.enabled ? 'ON' : 'OFF' }}
+          </span>
+        </td>
+        <td>
+          <button class="btn btn-sm btn-primary" (click)="toggle(u)">
+            Toggle
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="data" class="d-flex gap-2 align-items-center">
+    <button class="btn btn-outline-primary" (click)="prev()" [disabled]="data.first">Prev</button>
+    <div>Page {{ data.number + 1 }} / {{ data.totalPages }}</div>
+    <button class="btn btn-outline-primary" (click)="next()" [disabled]="data.last">Next</button>
+  </div>
+</div>

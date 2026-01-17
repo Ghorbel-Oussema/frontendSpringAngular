@@ -1,0 +1,55 @@
+<div class="p-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Planning (Admin)</h2>
+    <button class="btn btn-outline-primary" (click)="load()">Refresh</button>
+  </div>
+
+  <div class="d-flex gap-2 align-items-center mb-3">
+    <label class="me-2">Filtrer par date:</label>
+    <input type="date" class="form-control" style="max-width: 220px;"
+           [(ngModel)]="dateFilter" (change)="applyFilter()" />
+    <button class="btn btn-outline-secondary" (click)="dateFilter=''; applyFilter()">Clear</button>
+  </div>
+
+  <div *ngIf="loading">Chargement...</div>
+
+  <app-admin-planning-calendar
+    *ngIf="!loading"
+    [seances]="filteredSeances"
+    [onDetails]="openDetails.bind(this)">
+  </app-admin-planning-calendar>
+
+  <!-- ✅ Modal -->
+  <div class="modal-backdrop-custom" *ngIf="showModal" (click)="closeModal()"></div>
+
+  <div class="modal-custom" *ngIf="showModal">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <h5 class="m-0">Détails Séance</h5>
+        <button class="btn btn-sm btn-outline-dark" (click)="closeModal()">✕</button>
+      </div>
+
+      <div class="modal-body" *ngIf="selected">
+        <div class="mb-2"><b>ID:</b> {{ selected.id }}</div>
+        <div class="mb-2"><b>Date:</b> {{ selected.date }}</div>
+        <div class="mb-2"><b>Heure:</b> {{ time(selected.heureDebut) }} - {{ time(selected.heureFin) }}</div>
+
+        <hr />
+
+        <div class="mb-2"><b>Cours:</b> {{ labelCours(selected) }}</div>
+
+        <div class="mb-2">
+          <b>Salle:</b>
+          {{ selected.salle?.nom || '-' }}
+          <span *ngIf="selected.salle?.capacite"> (capacité {{ selected.salle?.capacite }})</span>
+        </div>
+
+        <div class="mb-2"><b>Groupe:</b> {{ selected.groupe?.nom || '-' }}</div>
+      </div>
+
+      <div class="modal-footer d-flex justify-content-end">
+        <button class="btn btn-secondary" (click)="closeModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>

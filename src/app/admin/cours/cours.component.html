@@ -1,0 +1,35 @@
+<div class="p-3">
+  <h2>Cours</h2>
+
+  <div class="d-flex gap-2 mb-3">
+    <input class="form-control" [(ngModel)]="keyword" placeholder="Recherche..." />
+    <button class="btn btn-primary" (click)="search()">Search</button>
+  </div>
+
+  <div *ngIf="loading">Chargement...</div>
+
+  <table *ngIf="data" class="table table-striped">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Titre</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of data.content">
+        <td>{{ c.code }}</td>
+        <td>{{ c.titre }}</td>
+        <td>
+          <button class="btn btn-sm btn-danger" (click)="delete(c.code)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="data" class="d-flex gap-2 align-items-center">
+    <button class="btn btn-outline-primary" (click)="prev()" [disabled]="data.first">Prev</button>
+    <div>Page {{ data.number + 1 }} / {{ data.totalPages }}</div>
+    <button class="btn btn-outline-primary" (click)="next()" [disabled]="data.last">Next</button>
+  </div>
+</div>

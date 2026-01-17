@@ -1,0 +1,10 @@
+<div class="container mt-3">
+  <h3>Dashboard Étudiant</h3>
+
+  <div *ngIf="me" class="card p-3">
+    <p><b>Matricule:</b> {{ me.matricule }}</p>
+    <p><b>Nom:</b> {{ me.nom }} {{ me.prenom }}</p>
+    <p><b>Email:</b> {{ me.email }}</p>
+    <p><b>Groupe:</b> {{ me.groupeNom || 'Non affecté' }}</p>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="p-3">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2>Notes</h2>
+    <button class="btn btn-success" (click)="openCreate()">+ Ajouter</button>
+  </div>
+
+  <!-- Form -->
+  <div *ngIf="showForm" class="card p-3 my-3">
+    <h5 class="mb-3">{{ editId ? 'Modifier Note' : 'Nouvelle Note' }}</h5>
+
+    <div class="mb-2">
+      <label class="form-label">Etudiant</label>
+      <select class="form-select" [(ngModel)]="form.etudiantId">
+        <option [ngValue]="null">-- choisir --</option>
+        <option *ngFor="let e of etudiants" [ngValue]="e.id">
+          {{ e.matricule || e.nom || e.email || ('ID ' + e.id) }}
+        </option>
+      </select>
+    </div>
+
+    <div class="mb-2">
+      <label class="form-label">Cours</label>
+      <select class="form-select" [(ngModel)]="form.coursCode">
+        <option value="">-- choisir --</option>
+        <option *ngFor="let c of cours" [value]="c.code">
+          {{ c.code }} - {{ c.titre || '' }}
+        </option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Valeur</label>
+      <input type="number" class="form-control" [(ngModel)]="form.valeur" />
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary" (click)="save()">Save</button>
+      <button class="btn btn-outline-secondary" (click)="closeForm()">Cancel</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading">Chargement...</div>
+
+  <table *ngIf="data" class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Etudiant</th>
+        <th>Cours</th>
+        <th>Valeur</th>
+        <th style="width: 220px;">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let n of data.content">
+        <td>{{ n.id }}</td>
+        <td>{{ etudiantLabel(n) }}</td>
+        <td>{{ coursLabel(n) }}</td>
+        <td>{{ n.valeur }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="openEdit(n)">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="delete(n.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="data" class="d-flex gap-2 align-items-center">
+    <button class="btn btn-outline-primary" (click)="prev()" [disabled]="data.first">Prev</button>
+    <div>Page {{ data.number + 1 }} / {{ data.totalPages }}</div>
+    <button class="btn btn-outline-primary" (click)="next()" [disabled]="data.last">Next</button>
+  </div>
+</div>

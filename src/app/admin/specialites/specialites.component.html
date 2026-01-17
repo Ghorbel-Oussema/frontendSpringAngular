@@ -1,0 +1,47 @@
+<div class="p-3">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2>Spécialités</h2>
+    <button class="btn btn-success" (click)="openCreate()">+ Ajouter</button>
+  </div>
+
+  <div class="d-flex gap-2 my-3">
+    <input class="form-control" [(ngModel)]="keyword" placeholder="Recherche..." />
+    <button class="btn btn-primary" (click)="search()">Search</button>
+  </div>
+
+  <div *ngIf="showForm" class="card p-3 mb-3">
+    <h5 class="mb-3">{{ editId ? 'Modifier Spécialité' : 'Nouvelle Spécialité' }}</h5>
+
+    <div class="mb-3">
+      <label class="form-label">Nom</label>
+      <input class="form-control" [(ngModel)]="nom" />
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary" (click)="save()">Save</button>
+      <button class="btn btn-outline-secondary" (click)="closeForm()">Cancel</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading">Chargement...</div>
+
+  <table *ngIf="data" class="table table-striped">
+    <thead><tr><th>ID</th><th>Nom</th><th style="width:180px">Action</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let s of data.content">
+        <td>{{ s.id }}</td>
+        <td>{{ s.nom }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="openEdit(s)">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="delete(s.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="data" class="d-flex gap-2 align-items-center">
+    <button class="btn btn-outline-primary" (click)="prev()" [disabled]="data.first">Prev</button>
+    <div>Page {{ data.number + 1 }} / {{ data.totalPages }}</div>
+    <button class="btn btn-outline-primary" (click)="next()" [disabled]="data.last">Next</button>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="p-3">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2>Séances</h2>
+    <button class="btn btn-success" (click)="openCreate()">+ Ajouter</button>
+  </div>
+
+  <div class="d-flex gap-2 my-3">
+    <input class="form-control" [(ngModel)]="keyword" placeholder="Recherche..." />
+    <button class="btn btn-primary" (click)="search()">Search</button>
+  </div>
+
+  <!-- Form -->
+  <div *ngIf="showForm" class="card p-3 mb-3">
+    <h5 class="mb-3">{{ editId ? 'Modifier Séance' : 'Nouvelle Séance' }}</h5>
+
+    <div class="row g-2 mb-2">
+      <div class="col-md-4">
+        <label class="form-label">Date</label>
+        <input type="date" class="form-control" [(ngModel)]="form.date" />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Heure début</label>
+        <input type="time" class="form-control" [(ngModel)]="form.heureDebut" />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Heure fin</label>
+        <input type="time" class="form-control" [(ngModel)]="form.heureFin" />
+      </div>
+    </div>
+
+    <div class="row g-2 mb-3">
+      <div class="col-md-4">
+        <label class="form-label">Cours</label>
+        <select class="form-select" [(ngModel)]="form.coursCode">
+          <option [ngValue]="null">-- aucun --</option>
+          <option *ngFor="let c of cours" [ngValue]="c.code">
+            {{ c.code }} - {{ c.titre || '' }}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Salle</label>
+        <select class="form-select" [(ngModel)]="form.salleId">
+          <option [ngValue]="null">-- aucune --</option>
+          <option *ngFor="let s of salles" [ngValue]="s.id">
+            {{ s.nom }} ({{ s.capacite }})
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Groupe</label>
+        <select class="form-select" [(ngModel)]="form.groupeId">
+          <option [ngValue]="null">-- aucun --</option>
+          <option *ngFor="let g of groupes" [ngValue]="g.id">
+            {{ g.nom || g.libelle || ('Groupe ' + g.id) }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary" (click)="save()">Save</button>
+      <button class="btn btn-outline-secondary" (click)="closeForm()">Cancel</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading">Chargement...</div>
+
+  <table *ngIf="seancesPage" class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th><th>Date</th><th>Début</th><th>Fin</th>
+        <th>Cours</th><th>Salle</th><th>Groupe</th>
+        <th style="width:220px">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of seancesPage.content">
+        <td>{{ s.id }}</td>
+        <td>{{ s.date }}</td>
+        <td>{{ s.heureDebut }}</td>
+        <td>{{ s.heureFin }}</td>
+        <td>{{ coursLabel(s) }}</td>
+        <td>{{ salleLabel(s) }}</td>
+        <td>{{ groupeLabel(s) }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="openEdit(s)">Edit</button>
+          <button class="btn btn-sm btn-danger" (click)="delete(s.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="seancesPage" class="d-flex gap-2 align-items-center">
+    <button class="btn btn-outline-primary" (click)="prev()" [disabled]="seancesPage.first">Prev</button>
+    <div>Page {{ seancesPage.number + 1 }} / {{ seancesPage.totalPages }}</div>
+    <button class="btn btn-outline-primary" (click)="next()" [disabled]="seancesPage.last">Next</button>
+  </div>
+</div>

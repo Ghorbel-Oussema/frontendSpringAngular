@@ -1,0 +1,45 @@
+<div class="container mt-4">
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Modifier mon profil</h5>
+    </div>
+
+    <div class="card-body">
+      <form (ngSubmit)="save()">
+
+        <!-- NOM -->
+        <div class="mb-3">
+          <label class="form-label">Nom</label>
+          <input class="form-control" [(ngModel)]="form.nom" name="nom" required>
+        </div>
+
+        <!-- ETUDIANT -->
+        <div class="mb-3" *ngIf="isEtudiant">
+          <label class="form-label">Prénom</label>
+          <input class="form-control" [(ngModel)]="form.prenom" name="prenom">
+        </div>
+
+        <!-- FORMATEUR -->
+        <div class="mb-3" *ngIf="isFormateur">
+          <label class="form-label">Spécialité</label>
+          <select class="form-select" [(ngModel)]="form.specialiteId" name="specialiteId">
+            <option [ngValue]="null">-- Choisir une spécialité --</option>
+            <option *ngFor="let s of specialites" [ngValue]="s.id">
+              {{ s.nom }}
+            </option>
+          </select>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button class="btn btn-success">Enregistrer</button>
+          <button type="button" class="btn btn-secondary" (click)="cancel()">
+            Annuler
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+</div>
