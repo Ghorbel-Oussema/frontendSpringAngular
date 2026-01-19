@@ -14,6 +14,7 @@ import { SeancesComponent } from './seances/seances.component';
 import { SpecialitesComponent } from './specialites/specialites.component';
 import { CalendarComponent } from './calendar/calendar.component';
 import { AdminPlanningCalendarComponent } from './admin-planning-calendar/admin-planning-calendar.component';
+import { NgChartsModule } from 'ng2-charts';
 
 @NgModule({
   declarations: [
@@ -30,6 +31,6 @@ import { AdminPlanningCalendarComponent } from './admin-planning-calendar/admin-
     CalendarComponent,
     AdminPlanningCalendarComponent
   ],
-  imports: [CommonModule, FormsModule, AdminRoutingModule]
+  imports: [NgChartsModule,CommonModule, FormsModule, AdminRoutingModule]
 })
 export class AdminModule { }
